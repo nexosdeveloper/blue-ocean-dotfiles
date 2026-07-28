@@ -1,0 +1,84 @@
+{
+  "layer": "top",
+  "position": "top",
+  "mode": "dock",
+  "exclusive": true,
+  "passthrough": false,
+  "reload_style_on_change": true,
+
+  "modules-left": ["group/start"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["group/end"],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "sort-by-number": true,
+    "on-click": "hyprctl-dispatch workspace {}"
+  },
+
+  "custom/appmenu": {
+    "format": "󰣇",
+    "on-click": "pkill rofi || rofi -show combi -theme ~/.config/rofi/config.rasi",
+    "tooltip": false
+  },
+
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 3,
+    "tooltip": false
+  },
+
+  "memory": {
+    "format": " {}%",
+    "interval": 5,
+    "tooltip": false
+  },
+
+  "network": {
+    "format-wifi": " {essid}",
+    "format-ethernet": " {ipaddr}",
+    "format-disconnected": " off",
+    "tooltip-format": "{essid} ({signalStrength}%)",
+    "on-click": "kitty --class nmtui nmtui",
+    "max-length": 30
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " 0%",
+    "format-icons": { "default": ["", ""] },
+    "on-click": "pavucontrol",
+    "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "scroll-step": 5
+  },
+
+  "custom/brightness": {
+    "exec": "brightnessctl info | grep -oP '\\d+(?=%)' | awk '{print \" \"$1\"%\"}'",
+    "interval": 5,
+    "on-click": "brightnessctl set +10%",
+    "on-click-right": "brightnessctl set 10%-"
+  },
+
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip": false
+  },
+
+  "custom/power": {
+    "format": "  ",
+    "on-click": "wlogout --protocol layer-shell",
+    "tooltip": false
+  },
+
+  "group/start": {
+    "orientation": "inherit",
+    "modules": ["custom/appmenu", "cpu", "memory"]
+  },
+
+  "group/end": {
+    "orientation": "inherit",
+    "modules": ["network", "pulseaudio", "custom/brightness", "battery", "custom/power"]
+  }
+}

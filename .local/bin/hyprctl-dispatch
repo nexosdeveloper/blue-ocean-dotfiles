@@ -1,0 +1,20 @@
+#!/bin/bash
+# hyprctl dispatch wrapper for Lua mode
+# Translates old-style "hyprctl dispatch workspace 2" to Lua-compatible
+# Usage: hyprctl-dispatch <action> [args...]
+
+action="$1"
+shift
+args="$*"
+
+case "$action" in
+  workspace)
+    hyprctl dispatch "hl.dsp.focus({ workspace = \"$args\" })"
+    ;;
+  exec)
+    hyprctl dispatch "hl.dsp.exec($args)"
+    ;;
+  *)
+    hyprctl dispatch "hl.dsp.$action($args)" 2>/dev/null || hyprctl dispatch "$action $args"
+    ;;
+esac
