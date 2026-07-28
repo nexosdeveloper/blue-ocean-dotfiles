@@ -5,8 +5,9 @@ DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 BACKUP="$HOME/dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 
 link() {
-    src="$DOTFILES/$1"
-    dst="$HOME/$1"
+    local rel="$1"
+    src="$DOTFILES/source/$rel"
+    dst="$HOME/$rel"
     mkdir -p "$(dirname "$dst")"
     if [ -e "$dst" ] && [ ! -L "$dst" ]; then
         mkdir -p "$BACKUP"
@@ -20,6 +21,7 @@ link() {
 echo "Installing blue-ocean-dotfiles..."
 
 link ".config/hypr/hyprland.lua"
+link ".config/hypr/colors.lua"
 link ".config/waybar/config.jsonc"
 link ".config/waybar/style.css"
 link ".config/waybar/colors.css"

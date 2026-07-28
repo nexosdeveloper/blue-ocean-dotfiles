@@ -27,5 +27,5 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script creates symlinks from your home directory to the repo files.
+The script creates symlinks from your home directory to files in `source/`.
 Existing files are backed up to `~/dotfiles-backup-<timestamp>/`.
