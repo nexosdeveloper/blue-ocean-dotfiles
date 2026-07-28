@@ -18,6 +18,7 @@ hl.monitor({
 ---- ПЕРЕМЕННЫЕ ----
 ---------------------
 local terminal = "kitty"
+local C = require("colors")
 
 
 ------------------------
@@ -58,11 +59,8 @@ hl.config({
         resize_on_border = false,
 
         col = {
-            active_border = {
-                colors = { "rgba(cba6f7ee)", "rgba(f5c2e7ee)" },
-                angle  = 45,
-            },
-            inactive_border = "rgba(313244ee)",
+            active_border   = C.active_border(45),
+            inactive_border = C.rgba(C.surface2, 0.93),
         },
     },
 
@@ -318,6 +316,7 @@ hl.bind("XF86MonBrightnessDown",   hl.dsp.exec_cmd("brightnessctl s 5%-"),      
 
 -- Система
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("ags -t 'verification'"))
+hl.bind(mainMod .. " + R",         hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("hyprctl dispatch exit"))
 hl.on("hyprland.start", function ()
