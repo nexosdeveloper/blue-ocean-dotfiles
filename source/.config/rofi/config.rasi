@@ -1,288 +1,227 @@
 @theme "/dev/null"
 
 * {
-    /* ─── HyDE Blue Ocean ─── */
-    primary:      #93cee9;
-    on-primary:   #1f2328;
-    primary-container: #2a3a45;
-    secondary:    #6ca0b8;
-    on-secondary: #1f2328;
-    surface:      #1f2328;
-    surface-dim:  #101419;
-    surface-bright: #2a3038;
-    surface-variant: #2a3038;
-    on-surface:   #cdd6f4;
-    on-surface-variant: #93cee9;
+    font: "JetBrainsMono Nerd Font 11";
+
+    bg0:       #101419;
+    bg1:       #1f2328;
+    bg2:       #2a3038;
+    container: #2a3a45;
+    accent:    #93cee9;
+    secondary: #6ca0b8;
+    text:      #cdd6f4;
+    dim:       rgba(147, 206, 233, 0.38);
+    border:    rgba(147, 206, 233, 0.19);
+
     outline:      #4a6b7a;
-    outline-variant: #2a3a45;
-    background:   #101419;
+    outline-var:  #2a3a45;
     error:        #f2b8b5;
-    on-error:     #601410;
-    shadow:       #000000;
+}
 
-    /* ─── Настройки ─── */
-    font: "JetBrainsMono Nerd Font 12";
-
-    background:    @surface-dim;
-    foreground:    @on-surface;
-    background-alt: @surface;
-    foreground-alt: @on-surface-variant;
-
-    selected:      @primary;
-    active:        @secondary;
-    urgent:        @error;
-
-    window-width:   600px;
-    window-height:  480px;
-    border-radius:  20px;
-    border-size:    1px;
-
-    padding-global: 12px;
-    padding-input:  14px;
-    padding-list:   8px;
-    padding-element: 10px;
-    spacing:        6px;
+configuration {
+    modi: "combi,drun,run,window";
+    show-icons: true;
+    display-combi: "  ";
+    display-drun:  "  ";
+    display-run:   "  ";
+    display-window: "  ";
+    drun-display-format: "{name} [<span weight='light' size='small'> {generic} </span>]";
+    combi-hide-mode-prefix: true;
+    icon-theme: "Papirus-Dark";
+    terminal: "kitty";
+    disable-history: false;
 }
 
 window {
     transparency: "real";
-    background-color: transparent;
-    border-color: @outline-variant;
-    border-radius: 20px;
-    border: 1px;
-    width: @window-width;
-    height: @window-height;
     location: center;
     anchor: center;
-    fullscreen: false;
+    width: 680px;
+    border-radius: 20px;
+    border: 1px solid;
+    border-color: @border;
+    background-color: @bg0;
     enabled: true;
-    children: [mainbox];
+    padding: 0px;
+    cursor: "default";
 }
 
 mainbox {
     enabled: true;
-    orientation: vertical;
-    spacing: @spacing;
-    background-color: @surface-dim;
-    border-radius: 20px;
-    border: 1px;
-    border-color: @outline-variant;
-    padding: @padding-global;
-    children: [inputbar, listview, message];
+    spacing: 8px;
+    margin: 12px;
+    background-color: transparent;
+    children: [ inputbar, listview, message ];
 }
 
 inputbar {
     enabled: true;
-    spacing: 8px;
-    padding: @padding-input;
-    background-color: @surface;
+    spacing: 10px;
+    margin: 0px;
+    padding: 14px 16px;
     border-radius: 14px;
-    border: 1px;
-    border-color: @outline-variant;
-    children: [textbox-prompt-colon, entry, case-indicator];
+    background-color: @bg1;
+    border: 1px solid @outline-var;
+    text-color: @text;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: inherit;
+    text-color: @accent;
+    font: "JetBrainsMono Nerd Font 16";
 }
 
 textbox-prompt-colon {
-    enabled: true;
-    background-color: transparent;
-    border-radius: 0;
-    text-color: @primary;
-    font: "JetBrainsMono Nerd Font 16";
-    str: "   ";
+    str: "";
     expand: false;
-    margin: 0;
-    padding: 0;
 }
 
 entry {
-    enabled: true;
-    background-color: transparent;
-    text-color: @on-surface;
-    cursor: "text";
-    placeholder: "Поиск…";
-    placeholder-color: @on-surface-variant;
-    font: "JetBrainsMono Nerd Font 14";
-    expand: true;
-    margin: 0;
-    padding: 0;
+    background-color: inherit;
+    text-color: @text;
+    cursor: text;
+    placeholder: "Search...";
+    placeholder-color: @dim;
     vertical-align: 0.5;
-}
-
-case-indicator {
-    enabled: false;
 }
 
 listview {
     enabled: true;
-    columns: 1;
+    columns: 2;
     lines: 8;
     cycle: true;
     dynamic: true;
-    spacing: 4px;
-    padding: @padding-list;
-    background-color: transparent;
-    border-radius: 0;
+    scrollbar: false;
     layout: vertical;
+    fixed-height: true;
+    fixed-columns: true;
+    spacing: 4px;
+    margin: 0px;
+    padding: 0px;
+    background-color: transparent;
+    text-color: @text;
+    cursor: "default";
 }
 
 element {
     enabled: true;
     spacing: 10px;
-    padding: @padding-element;
-    background-color: transparent;
+    margin: 0px;
+    padding: 8px 10px;
     border-radius: 12px;
-    border: 0px;
-    cursor: "pointer";
-    children: [element-icon, element-text];
-}
-
-element normal {
-    enabled: true;
-    text-color: @on-surface;
     background-color: transparent;
+    text-color: @text;
+    cursor: pointer;
 }
 
-element alternate {
-    enabled: true;
-    text-color: @on-surface-variant;
-    background-color: @surface;
-}
-
-element selected {
-    enabled: true;
-    text-color: @on-primary;
-    background-color: @primary-container;
-    border-radius: 12px;
-}
-
-element urgent {
-    enabled: true;
-    text-color: @urgent;
+element normal.normal {
     background-color: transparent;
+    text-color: @text;
 }
 
-element active {
-    enabled: true;
-    text-color: @active;
+element normal.urgent {
     background-color: transparent;
+    text-color: @error;
+}
+
+element normal.active {
+    background-color: transparent;
+    text-color: @accent;
+}
+
+element alternate.normal {
+    background-color: @bg1;
+    text-color: @text;
+}
+
+element alternate.urgent {
+    background-color: @bg1;
+    text-color: @error;
+}
+
+element alternate.active {
+    background-color: @bg1;
+    text-color: @accent;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: @bg0;
+}
+
+element selected.urgent {
+    background-color: @accent;
+    text-color: @bg0;
+}
+
+element selected.active {
+    background-color: @container;
+    text-color: @accent;
 }
 
 element-icon {
-    enabled: true;
-    size: 24px;
     background-color: transparent;
-    text-color: @on-surface-variant;
-    border-radius: 0;
-    vertical-align: 0.5;
-    horizontal-align: 0.5;
-}
-
-element selected element-icon {
-    text-color: @on-primary;
-}
-
-element urgent element-icon {
-    text-color: @urgent;
-}
-
-element active element-icon {
-    text-color: @active;
+    text-color: inherit;
+    size: 28px;
 }
 
 element-text {
-    enabled: true;
-    font: "JetBrainsMono Nerd Font 13";
     background-color: transparent;
-    text-color: @on-surface;
+    text-color: inherit;
     vertical-align: 0.5;
     horizontal-align: 0.0;
-    weight: "bold";
 }
 
-element selected element-text {
-    text-color: @on-primary;
-}
-
-element urgent element-text {
-    text-color: @urgent;
-}
-
-element active element-text {
-    text-color: @active;
-}
-
-message {
-    enabled: true;
-    spacing: 0;
-    padding: 4px 0;
-    background-color: transparent;
-    border-radius: 0;
+error-message {
+    padding: 14px 16px;
+    border: 1px solid;
+    border-radius: 14px;
+    border-color: @error;
+    background-color: @bg1;
+    text-color: @error;
 }
 
 textbox {
-    enabled: true;
-    text-color: @on-surface-variant;
-    font: "JetBrainsMono Nerd Font 11";
     background-color: transparent;
-    border-radius: 0;
-    padding: 4px 0;
+    text-color: @dim;
+    vertical-align: 0.5;
     horizontal-align: 0.5;
+    font: "JetBrainsMono Nerd Font 10";
 }
 
 scrollbar {
-    enabled: true;
-    width: 6px;
-    handle-width: 6px;
-    padding: 0;
+    handle-width: 4px;
+    handle-color: @accent;
     border-radius: 4px;
-}
-
-scrollbar handle {
-    background-color: @primary;
-    border-radius: 4px;
+    background-color: @bg2;
 }
 
 button {
-    enabled: true;
-    text-color: @on-surface;
-    background-color: @surface-variant;
+    text-color: @text;
+    background-color: @bg2;
     border-radius: 12px;
-    padding: 8px 16px;
+    padding: 6px 12px;
 }
 
 button selected {
-    text-color: @on-primary;
-    background-color: @primary;
+    text-color: @bg0;
+    background-color: @accent;
 }
 
 mode-switcher {
-    enabled: true;
-    spacing: 8px;
+    spacing: 6px;
     background-color: transparent;
 }
 
 button mode-switcher {
-    padding: 6px 14px;
+    padding: 6px 12px;
     border-radius: 10px;
-    text-color: @on-surface-variant;
+    text-color: @dim;
     background-color: transparent;
 }
 
 button mode-switcher selected {
-    text-color: @on-primary;
-    background-color: @primary-container;
-}
-
-indicator-box {
-    enabled: false;
-}
-
-error-message {
-    background-color: @surface-dim;
-    border: 1px;
-    border-color: @error;
-    border-radius: 16px;
-    padding: 20px;
-    text-color: @error;
-    font: "JetBrainsMono Nerd Font 12";
+    text-color: @accent;
+    background-color: @container;
 }
