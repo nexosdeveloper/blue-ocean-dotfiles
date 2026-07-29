@@ -1,14 +1,14 @@
 local M = {}
 
-M.accent     = "#93cee9"
+M.accent     = "#FF9A3E"
 M.background = "#101419"
 M.surface    = "#1f2328"
 M.surface2   = "#2a3038"
 M.container  = "#2a3a45"
-M.secondary  = "#6ca0b8"
+M.secondary  = "#FFB87A"
 M.text       = "#cdd6f4"
-M.dim        = "#93cee9"
-M.border     = "#93cee9"
+M.dim        = "#FF9A3E"
+M.border     = "#FF9A3E"
 M.error      = "#f2b8b5"
 M.shadow     = "#000000"
 

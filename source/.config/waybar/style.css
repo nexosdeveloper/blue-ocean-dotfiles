@@ -1,14 +1,14 @@
 @define-color bar-bg rgba(31, 35, 40, 0.95);
 @define-color main-bg #101419;
-@define-color main-fg #93cee9;
-@define-color wb-act-bg #93cee9;
+@define-color main-fg #FF9A3E;
+@define-color wb-act-bg #FF9A3E;
 @define-color wb-act-fg #1f2328;
-@define-color wb-hvr-bg #93cee9;
+@define-color wb-hvr-bg #FF9A3E;
 @define-color wb-hvr-fg #1f2328;
 @define-color surface rgba(42, 48, 56, 0.8);
-@define-color border rgba(147, 206, 233, 0.19);
-@define-color text-dim rgba(147, 206, 233, 0.38);
-@define-color text-bright rgba(147, 206, 233, 0.9);
+@define-color border rgba(255, 154, 62, 0.19);
+@define-color text-dim rgba(255, 154, 62, 0.38);
+@define-color text-bright rgba(255, 154, 62, 0.9);
 
 * {
   font-family: "JetBrainsMono Nerd Font", "rimouski", sans-serif;

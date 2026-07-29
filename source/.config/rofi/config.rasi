@@ -5,11 +5,11 @@
     bg1:       #1f2328;
     bg2:       #2a3038;
     container: #2a3a45;
-    accent:    #93cee9;
-    secondary: #6ca0b8;
+    accent:    #FF9A3E;
+    secondary: #FFB87A;
     text:      #cdd6f4;
-    dim:       rgba(147, 206, 233, 0.38);
-    border:    rgba(147, 206, 233, 0.19);
+    dim:       rgba(255, 154, 62, 0.38);
+    border:    rgba(255, 154, 62, 0.19);
 
     outline:      #4a6b7a;
     outline-var:  #2a3a45;
